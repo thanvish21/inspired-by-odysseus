@@ -1,0 +1,49 @@
+:root {
+  --sea: #0b2a3a;
+  --deep: #06181f;
+  --foam: #e8f1f2;
+  --rope: #c89b3c;
+  --accent: #2e8bc0;
+  --muted: #7a96a3;
+  --panel: #0f3344;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--deep);
+  color: var(--foam);
+}
+.topbar {
+  display: flex; align-items: baseline; gap: 1rem;
+  padding: 0.8rem 1.2rem; background: var(--sea);
+  border-bottom: 2px solid var(--rope);
+}
+.brand { font-size: 1.25rem; font-weight: 700; }
+.tagline { color: var(--rope); font-style: italic; }
+.who { margin-left: auto; color: var(--muted); }
+.layout { display: flex; min-height: calc(100vh - 56px); }
+.rail { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem; background: var(--sea); width: 150px; }
+.rail button { background: transparent; color: var(--foam); border: 1px solid transparent; text-align: left; padding: 0.5rem 0.7rem; border-radius: 6px; cursor: pointer; }
+.rail button:hover { background: var(--panel); }
+.rail button.active { background: var(--accent); }
+.panel { flex: 1; padding: 1.5rem; max-width: 900px; }
+.view.hidden { display: none; }
+.row { display: flex; gap: 0.5rem; margin: 0.6rem 0; }
+input, select, textarea, button {
+  font: inherit; padding: 0.5rem 0.7rem; border-radius: 6px;
+  border: 1px solid var(--panel); background: var(--panel); color: var(--foam);
+}
+input, textarea { flex: 1; }
+button { background: var(--accent); border: none; cursor: pointer; font-weight: 600; }
+button:hover { filter: brightness(1.1); }
+.messages { min-height: 320px; max-height: 55vh; overflow-y: auto; padding: 0.5rem; background: var(--sea); border-radius: 8px; }
+.msg { margin: 0.5rem 0; padding: 0.6rem 0.8rem; border-radius: 8px; white-space: pre-wrap; }
+.msg.user { background: var(--panel); }
+.msg.assistant { background: #133c4f; border-left: 3px solid var(--rope); }
+.agent-out { margin-top: 1rem; background: var(--sea); border-radius: 8px; padding: 0.8rem; }
+.step { padding: 0.4rem 0.6rem; border-left: 2px solid var(--accent); margin: 0.4rem 0; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+.step.final { border-color: var(--rope); }
+.muted { color: var(--muted); }
+ul#memList { list-style: none; padding: 0; }
+ul#memList li { background: var(--sea); margin: 0.3rem 0; padding: 0.5rem 0.7rem; border-radius: 6px; display: flex; justify-content: space-between; }

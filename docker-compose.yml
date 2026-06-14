@@ -1,0 +1,20 @@
+services:
+  nostos:
+    build: .
+    image: nostos:latest
+    env_file: .env
+    environment:
+      # Reach a host-side Ollama from inside the container.
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      APP_PORT: "7300"
+    ports:
+      # Bind to loopback on the host by default; change to 0.0.0.0 deliberately.
+      - "127.0.0.1:7300:7300"
+    volumes:
+      - nostos-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  nostos-data:

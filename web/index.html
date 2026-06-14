@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nostos · self-hosted AI workspace</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">⚓ Nostos</span>
+      <span class="tagline">your AI, brought home</span>
+      <span id="who" class="who"></span>
+    </header>
+
+    <main class="layout">
+      <aside class="rail">
+        <button data-view="chat" class="active">Chat</button>
+        <button data-view="agent">Agent</button>
+        <button data-view="memory">Memory</button>
+      </aside>
+
+      <section class="panel">
+        <!-- Login -->
+        <div id="login" class="view">
+          <h2>Make port</h2>
+          <input id="user" placeholder="username" value="captain" />
+          <input id="pass" type="password" placeholder="password" />
+          <button id="loginBtn">Log in</button>
+          <p id="loginMsg" class="muted"></p>
+        </div>
+
+        <!-- Chat -->
+        <div id="chat" class="view hidden">
+          <div class="row">
+            <select id="provider"></select>
+            <select id="model"></select>
+            <button id="newSession">New voyage</button>
+          </div>
+          <div id="messages" class="messages"></div>
+          <div class="row">
+            <input id="chatInput" placeholder="Send a message…" />
+            <button id="sendBtn">Send</button>
+          </div>
+        </div>
+
+        <!-- Agent -->
+        <div id="agent" class="view hidden">
+          <p class="muted">Hand the agent a task; it uses tools to complete it.</p>
+          <textarea id="task" rows="3" placeholder="e.g. List the files in the current directory and summarize them."></textarea>
+          <button id="runBtn">Run</button>
+          <div id="agentOut" class="agent-out"></div>
+        </div>
+
+        <!-- Memory -->
+        <div id="memory" class="view hidden">
+          <div class="row">
+            <input id="memText" placeholder="Remember something…" />
+            <button id="rememberBtn">Remember</button>
+          </div>
+          <div class="row">
+            <input id="recallQ" placeholder="Recall…" />
+            <button id="recallBtn">Recall</button>
+          </div>
+          <ul id="memList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
